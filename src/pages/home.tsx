@@ -13,7 +13,7 @@ export default function HomePage() {
           From architecture fundamentals to advanced topics, this handbook covers
           everything you need to become an expert Android engineer.
         </p>
-        <div className="flex items-center justify-center gap-4 mt-8">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 mt-6 md:mt-8">
           <Link
             to="/part1/architecture-overview"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"

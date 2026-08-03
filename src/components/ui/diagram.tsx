@@ -80,7 +80,7 @@ export function Diagram({ chart, title }: DiagramProps) {
           </div>
         </div>
       )}
-      <div className="overflow-auto p-8 flex justify-center bg-slate-50/50 dark:bg-slate-950/50">
+      <div className="overflow-auto p-4 md:p-8 flex justify-center bg-slate-50/50 dark:bg-slate-950/50">
         <div
           ref={containerRef}
           style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}

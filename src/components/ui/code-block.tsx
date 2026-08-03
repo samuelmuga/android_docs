@@ -58,7 +58,7 @@ export function CodeBlock({ code, language = 'kotlin', title, showLineNumbers = 
         </div>
       )}
       <div className="relative">
-        <pre className="bg-slate-900 text-slate-100 p-4 overflow-x-auto text-sm leading-relaxed">
+        <pre className="bg-slate-900 text-slate-100 p-3 md:p-4 overflow-x-auto text-sm leading-relaxed">
           <code className={`language-${language}`}>
             {displayCode.split('\n').map((line, i) => (
               <div key={i} className="table-row">

@@ -29,14 +29,14 @@ export function QuizCard({ question, options, correctIndex, explanation }: QuizC
 
   return (
     <div className="my-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-      <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800">
-        <h4 className="font-semibold text-slate-900 dark:text-white">Knowledge Check</h4>
+      <div className="px-3 py-2 md:px-4 md:py-3 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800">
+        <h4 className="font-semibold text-slate-900 dark:text-white text-sm md:text-base">Knowledge Check</h4>
       </div>
-      <div className="p-4">
-        <p className="text-slate-700 dark:text-slate-300 mb-4">{question}</p>
+      <div className="p-3 md:p-4">
+        <p className="text-slate-700 dark:text-slate-300 mb-4 text-sm md:text-base">{question}</p>
         <div className="space-y-2">
           {options.map((option, index) => {
-            let className = 'w-full text-left px-4 py-3 rounded-lg border transition-colors '
+            let className = 'w-full text-left px-3 md:px-4 py-2 md:py-3 rounded-lg border transition-colors text-sm md:text-base '
             if (!showResult) {
               className += 'border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5'
             } else if (index === correctIndex) {

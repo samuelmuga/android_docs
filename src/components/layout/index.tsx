@@ -30,7 +30,7 @@ export function Sidebar({ onClose }: SidebarProps) {
         ${searchOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between p-3 md:p-4 border-b border-slate-200 dark:border-slate-800">
             <Link to="/" className="flex items-center gap-2" onClick={onClose}>
               <BookOpen className="w-6 h-6 text-primary" />
               <span className="font-bold text-lg text-slate-900 dark:text-white">
@@ -45,21 +45,22 @@ export function Sidebar({ onClose }: SidebarProps) {
             </button>
           </div>
 
-          <div className="p-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="p-3 md:p-4 border-b border-slate-200 dark:border-slate-800">
             <button
               onClick={() => setSearchOpen(true)}
-              className="w-full flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm"
             >
               <Search className="w-4 h-4" />
-              <span>Search documentation...</span>
-              <kbd className="ml-auto text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded">Ctrl+K</kbd>
+              <span className="hidden sm:inline">Search documentation...</span>
+              <span className="sm:hidden">Search...</span>
+              <kbd className="ml-auto text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded hidden sm:inline">Ctrl+K</kbd>
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto p-4 space-y-6">
+          <nav className="flex-1 overflow-y-auto p-3 md:p-4 space-y-4 md:space-y-6">
             {navigation.map((section) => (
               <div key={section.title}>
-                <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1 md:mb-2">
                   {section.title}
                 </h3>
                 <ul className="space-y-1">
@@ -69,7 +70,7 @@ export function Sidebar({ onClose }: SidebarProps) {
                         to={item.href}
                         onClick={onClose}
                         className={`
-                          flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors
+                          flex items-center gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-sm transition-colors
                           ${isActive(item.href)
                             ? 'bg-primary/10 text-primary font-medium'
                             : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -85,10 +86,10 @@ export function Sidebar({ onClose }: SidebarProps) {
             ))}
           </nav>
 
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="p-3 md:p-4 border-t border-slate-200 dark:border-slate-800 space-y-1 md:space-y-2">
             <button
               onClick={toggleTheme}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="w-full flex items-center gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               {theme === 'dark' ? (
                 <><Sun className="w-4 h-4" /> Light Mode</>
@@ -100,7 +101,7 @@ export function Sidebar({ onClose }: SidebarProps) {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="flex items-center gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <span className="text-xs">GH</span>
               GitHub
@@ -236,7 +237,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header onMenuClick={() => setSidebarOpen(prev => !prev)} />
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-5xl mx-auto px-4 py-8">
+          <div className="max-w-5xl mx-auto px-3 md:px-4 py-4 md:py-8">
             {children}
           </div>
         </main>
