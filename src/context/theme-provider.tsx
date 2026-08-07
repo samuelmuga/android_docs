@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { ThemeContext, type ThemeContextType } from './theme-context'
 
 function getStoredTheme(): ThemeContextType['theme'] {
@@ -11,16 +11,7 @@ function getStoredTheme(): ThemeContextType['theme'] {
   return 'light'
 }
 
-function useIsMounted() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  )
-}
-
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const mounted = useIsMounted()
   const [theme, setTheme] = useState<ThemeContextType['theme']>(() => getStoredTheme())
 
   useEffect(() => {
@@ -30,10 +21,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light')
-  }
-
-  if (!mounted) {
-    return <div className="dark" style={{ visibility: 'hidden' }}>{children}</div>
   }
 
   return (

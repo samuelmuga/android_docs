@@ -6,10 +6,11 @@ import { useTheme } from '../../hooks/use-theme'
 import { navigation } from '../../data/navigation'
 
 interface SidebarProps {
-  onClose?: () => void
+  isOpen: boolean
+  onClose: () => void
 }
 
-export function Sidebar({ onClose }: SidebarProps) {
+export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
   const { theme, toggleTheme } = useTheme()
@@ -24,11 +25,17 @@ export function Sidebar({ onClose }: SidebarProps) {
       {searchOpen && (
         <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setSearchOpen(false)} />
       )}
-      <aside className={`
-        fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800
-        transform transition-transform duration-300 lg:translate-x-0 lg:static lg:block
-        ${searchOpen ? 'translate-x-0' : '-translate-x-full'}
-      `}>
+      <aside 
+        className={`
+          fixed inset-y-0 z-50 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800
+          lg:static lg:block
+        `}
+        style={{ 
+          left: isOpen ? '0px' : '-18rem',
+          transition: 'left 300ms',
+          willChange: 'left'
+        }}
+      >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-3 md:p-4 border-b border-slate-200 dark:border-slate-800">
             <Link to="/" className="flex items-center gap-2" onClick={onClose}>
@@ -37,12 +44,14 @@ export function Sidebar({ onClose }: SidebarProps) {
                 Android Handbook
               </span>
             </Link>
-            <button
-              onClick={() => setSearchOpen(false)}
-              className="lg:hidden p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            {onClose && (
+              <button
+                onClick={onClose}
+                className="lg:hidden p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
 
           <div className="p-3 md:p-4 border-b border-slate-200 dark:border-slate-800">
@@ -225,9 +234,20 @@ interface MainLayoutProps {
 export function MainLayout({ children }: MainLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [sidebarOpen])
+
   return (
     <div className="flex h-screen">
-      <Sidebar onClose={() => setSidebarOpen(false)} />
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
